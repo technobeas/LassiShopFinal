@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lassi Shop — Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #c4913a;
+        --accent-dark: #8b5e1f;
+        --muted: #6b6b6b;
+        --bg: #ffffff;
+        --paper: #fbfaf8;
+        --radius: 0.625rem;
+        --gap: 1rem;
+        --shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        --text: #111;
+        --card-border: rgba(0, 0, 0, 0.06);
+        --danger-gradient: linear-gradient(90deg, #d23b3b, #b22b2b);
+        --btn-padding: 0.6rem 0.75rem;
+        --touch-min: 44px;
+        --max-width: 1100px;
+        --thumb-w: 4.25rem;
+        --thumb-h: 3.25rem;
+        --small-font: 0.875rem;
+      }
+
+      /* ---------------- Base ---------------- */
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        font-size: 16px;
+      }
+      body {
+        margin: 0.875rem;
+        font-family: "Special Elite", monospace;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+      }
+
+      /* ---------------- Layout ---------------- */
+      .wrap {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 28rem;
+        gap: var(--gap);
+        align-items: start;
+        padding-bottom: 1rem;
+      }
+
+      header {
+        grid-column: 1/-1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        position: sticky;
+        top: 0.5rem;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.98),
+          rgba(255, 255, 255, 0.9)
+        );
+        backdrop-filter: blur(4px);
+        z-index: 40;
+        padding: 0.5rem;
+        border-radius: calc(var(--radius) + 2px);
+        border: 1px solid rgba(0, 0, 0, 0.02);
+      }
+      h1 {
+        font-family: "Playfair Display", serif;
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .panel {
+        background: linear-gradient(180deg, var(--paper), #fff);
+        padding: 0.75rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow);
+      }
+
+      .admin-only {
+        display: none !important;
+      }
+
+      /* ---------------- Form fields (polished) ---------------- */
+      .field {
+        display: block;
+        position: relative;
+        margin-top: 0.6rem;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="number"],
+      textarea,
+      select {
+        padding: 0.65rem 0.75rem;
+        border-radius: 0.6rem;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        width: 100%;
+        font: inherit;
+        font-size: 0.98rem;
+        background: rgba(250, 250, 250, 0.9); /* soft filled look */
+        transition: box-shadow 0.14s ease, border-color 0.14s ease,
+          transform 0.06s ease;
+        min-height: var(--touch-min);
+        color: var(--text);
+        -webkit-appearance: none;
+      }
+
+      textarea {
+        padding-top: 0.6rem;
+        min-height: 88px;
+        resize: vertical;
+      }
+
+      /* placeholder subtle */
+      input::placeholder,
+      textarea::placeholder {
+        color: color-mix(in srgb, var(--muted) 70%, transparent);
+        opacity: 1;
+      }
+
+      /* stronger focus / accessible focus ring */
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: color-mix(in srgb, var(--accent) 55%, black 5%);
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent);
+      }
+
+      label {
+        font-weight: 700;
+        font-size: var(--small-font);
+        display: block;
+        margin-top: 0.5rem;
+        color: #151515;
+      }
+
+      /* ---------------- Buttons ---------------- */
+      .btn {
+        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        color: #fff;
+        border: none;
+        padding: var(--btn-padding);
+        border-radius: 0.6rem;
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 0.98rem;
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        transition: transform 0.12s ease, box-shadow 0.16s ease,
+          opacity 0.12s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        min-height: var(--touch-min);
+        justify-content: center;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+      .btn.ghost {
+        background: #fff;
+        color: #333;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+      }
+      .btn.small {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.9rem;
+        min-height: 40px;
+      }
+
+      /* make primary full width on narrow screens when needed */
+      .full-on-mobile {
+        width: auto;
+      }
+      @media (max-width: 460px) {
+        .full-on-mobile {
+          width: 100%;
+        }
+      }
+
+      /* ---------------- Items list ---------------- */
+      .items-list {
+        max-height: 70vh;
+        overflow: auto;
+        padding: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .item-card {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        border-radius: 0.6rem;
+        padding: 0.7rem;
+        background: #fff;
+        border: 1px solid var(--card-border);
+        transition: box-shadow 0.14s ease, transform 0.08s ease;
+      }
+      .item-card:hover {
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+        transform: translateY(-3px);
+      }
+
+      .thumb {
+        width: var(--thumb-w);
+        height: var(--thumb-h);
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background: #f3f3f3;
+        flex-shrink: 0;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .meta > div:first-child {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .meta .muted {
+        color: var(--muted);
+        font-size: var(--small-font);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: rgba(0, 0, 0, 0.04);
+        border-radius: 999px;
+        margin-right: 0.375rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .controls {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin-left: 0.25rem;
+        flex-shrink: 0;
+      }
+
+      .small {
+        font-size: var(--small-font);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: var(--small-font);
+      }
+
+      .toast {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        background: #222;
+        color: #fff;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+        z-index: 9999;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ---------------- Responsive & small tweaks ---------------- */
+      @media (max-width: 980px) {
+        .wrap {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+        .items-list {
+          max-height: 40vh;
+        }
+        .thumb {
+          width: 4.5rem;
+          height: 3.25rem;
+        }
+      }
+
+      @media (max-width: 460px) {
+        body {
+          margin: 0.5rem;
+        }
+        header {
+          padding: 0.45rem;
+        }
+        .panel {
+          padding: 0.6rem;
+        }
+        .thumb {
+          width: 4.75rem;
+          height: 3.5rem;
+        }
+        .item-card {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.5rem;
+        }
+        .meta {
+          order: 2;
+        }
+        .controls {
+          order: 3;
+          justify-content: space-between;
+          gap: 0.5rem;
+          margin-left: 0;
+        }
+        .controls .btn {
+          flex: 1;
+          min-height: 48px;
+        }
+        #addNewBtn,
+        #signInBtn,
+        #saveItemBtn {
+          width: 100%;
+          display: block;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+          font-size: 1rem;
+          padding: 0.7rem;
+        }
+        #itemFormPanel > div[style*="display: flex"][style*="gap"] {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn.ghost {
+          min-height: 44px;
+        }
+        .pw-toggle {
+          right: 0.65rem;
+        }
+      }
+
+      @media (max-width: 360px) {
+        h1 {
+          font-size: 1rem;
+        }
+        .wrap {
+          padding: 0;
+        }
+        .panel {
+          border-radius: 0.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* --- Modal styles (admin confirm / alert) --- */
+      #appModalRoot {
+        position: fixed;
+        inset: 0;
+        display: none;
+        z-index: 12000;
+      }
+      #appModalRoot.active {
+        display: block;
+      }
+      .modal-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 17, 17, 0.36);
+        backdrop-filter: blur(2px);
+      }
+      .modal-dialog {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 520px;
+        width: calc(100% - 32px);
+        background: linear-gradient(180deg, #fff, #fbfaf8);
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+        outline: none;
+      }
+      .modal-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+      .modal-message {
+        color: var(--muted);
+        font-size: 0.95rem;
+        white-space: pre-wrap;
+        margin-top: 8px;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 14px;
+      }
+      .modal-primary-danger {
+        background: linear-gradient(90deg, #d23b3b, #b22b2b);
+        color: #fff;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 800;
+      }
+      .modal-primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        color: #fff;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 800;
+      }
+      .modal-btn-ghost {
+        background: #fff;
+        color: #333;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+      @media (max-width: 460px) {
+        .modal-dialog {
+          width: calc(100% - 20px);
+          padding: 12px;
+          border-radius: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Lassi Shop — Admin</h1>
+        <div id="userSection" class="small">Not signed in</div>
+      </header>
+
+      <!-- LEFT: item list + search -->
+      <section class="panel" id="leftPanel">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+          "
+        >
+          <input
+            id="search"
+            placeholder="Search items..."
+            style="
+              flex: 1;
+              padding: 8px;
+              border-radius: 8px;
+              border: 1px solid rgba(0, 0, 0, 0.06);
+              font-size: 16px;
+            "
+          />
+          <button
+            id="addNewBtn"
+            class="btn admin-only"
+            style="margin-left: 8px; display: none"
+          >
+            Add
+          </button>
+          <button
+            id="signOutBtn"
+            class="btn ghost"
+            style="margin-left: 8px; display: none"
+          >
+            Exit
+          </button>
+        </div>
+
+        <div
+          class="items-list"
+          id="itemsList"
+          role="list"
+          aria-label="Item list"
+        ></div>
+      </section>
+
+      <!-- RIGHT: add / edit form + auth -->
+      <aside
+        class="panel"
+        id="rightPanel"
+        style="display: flex; flex-direction: column; gap: 10px"
+      >
+        <div id="authPanel" class="panel auth">
+          <div style="font-weight: 900; font-family: 'Playfair Display', serif">
+            Admin Sign-in
+          </div>
+
+          <div class="field" style="margin-top: 0.6rem">
+            <input id="email" type="email" placeholder="Email" />
+          </div>
+
+          <div class="field" style="margin-top: 0.6rem">
+            <input id="password" type="password" placeholder="Password" />
+            <!-- password toggle is created by JS and positioned absolutely inside authPanel -->
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 8px">
+            <button id="signInBtn" class="btn full-on-mobile">Sign in</button>
+          </div>
+        </div>
+
+        <!-- ADD/EDIT PANEL: hidden until sign-in -->
+        <div id="itemFormPanel" class="panel admin-only" aria-live="polite">
+          <div style="font-weight: 900; font-family: 'Playfair Display', serif">
+            Add / Edit Item
+          </div>
+
+          <label>Document ID (optional — e.g. IC01)</label>
+          <input
+            id="itemId"
+            type="text"
+            placeholder="Leave empty to auto-generate"
+          />
+
+          <label>Name</label>
+          <input id="itemName" type="text" placeholder="Item name" />
+
+          <label>Price (₹)</label>
+          <input id="itemPrice" type="number" min="0" step="1" />
+
+          <label>Category</label>
+          <select id="itemCategorySelect">
+            <option value="">— Select Category —</option>
+            <option>Ice Cream Sundae</option>
+            <option>Fruits & Cream</option>
+            <option>Super Sundae</option>
+            <option>Nutella Hazelnut</option>
+            <option>Cold Coffee</option>
+            <option>Super Shakes</option>
+            <option>Fruit Cocktails</option>
+            <option>Lassi</option>
+            <option>Falooda</option>
+            <option>Ice Cream Scoop</option>
+            <option>No Ice No Sugar No Water</option>
+            <option>Fresh Juice</option>
+            <option>Mocktails</option>
+            <option>Kulfi</option>
+            <option>Coffee Roastery</option>
+            <option>Mojito</option>
+            <option>Thick Shake</option>
+            <option>Shake Wake</option>
+          </select>
+
+          <div style="margin: 6px 0; text-align: center; font-weight: 800">
+            OR
+          </div>
+          <input
+            id="itemCategoryCustom"
+            type="text"
+            placeholder="Custom category"
+          />
+
+          <label>Description</label>
+          <textarea id="itemDescription" rows="3"></textarea>
+
+          <label>Preparation Time (e.g. 5)</label>
+          <input id="itemPrep" type="text" />
+
+          <label>Tags (comma separated)</label>
+          <input
+            id="itemTags"
+            type="text"
+            placeholder="contains-dairy, contains-nuts"
+          />
+
+          <!-- accessible checkbox label -->
+          <label for="itemPopular">
+            <input type="checkbox" id="itemPopular" /> Mark as Popular
+          </label>
+
+          <label>Image file name</label>
+          <div style="display: flex; gap: 6px; align-items: center">
+            <input
+              id="itemImageName"
+              type="text"
+              placeholder="chocolate_fudge"
+              style="
+                flex: 1;
+                padding: 8px;
+                border-radius: 8px;
+                border: 1px solid rgba(0, 0, 0, 0.06);
+              "
+            />
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 12px">
+            <button id="saveItemBtn" class="btn full-on-mobile">
+              Save Item
+            </button>
+            <button id="cancelEditBtn" class="btn ghost" style="display: none">
+              Cancel edit
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Modal (inserted once) -->
+    <div id="appModalRoot" aria-hidden="true">
+      <div id="modalOverlay" class="modal-overlay" tabindex="-1"></div>
+      <div
+        id="modalDialog"
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-describedby="modalMessage"
+        tabindex="-1"
+      >
+        <div class="modal-body">
+          <div id="modalTitle" class="modal-title"></div>
+          <div id="modalMessage" class="modal-message"></div>
+        </div>
+        <div class="modal-actions">
+          <button id="modalCancel" class="modal-btn-ghost">Cancel</button>
+          <button id="modalPrimary" class="modal-primary">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        addDoc,
+        setDoc,
+        deleteDoc,
+        onSnapshot,
+        query,
+        orderBy,
+      } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDtN1lA_IexrAqi_MGZFNyQE9FobkEMuZM",
+        authDomain: "lassishop-f4a91.firebaseapp.com",
+        databaseURL: "https://lassishop-f4a91-default-rtdb.firebaseio.com",
+        projectId: "lassishop-f4a91",
+        storageBucket: "lassishop-f4a91.firebasestorage.app",
+        messagingSenderId: "789769747452",
+        appId: "1:789769747452:web:eecedf47bc81a71f9a5079",
+        measurementId: "G-V99HP58WJ0",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      // DOM refs
+      const itemsList = document.getElementById("itemsList");
+      const searchInput = document.getElementById("search");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const signInBtn = document.getElementById("signInBtn");
+      const signOutBtn = document.getElementById("signOutBtn");
+      const userSection = document.getElementById("userSection");
+      const addNewBtn = document.getElementById("addNewBtn");
+
+      const itemId = document.getElementById("itemId");
+      const itemName = document.getElementById("itemName");
+      const itemPrice = document.getElementById("itemPrice");
+      const itemCategorySelect = document.getElementById("itemCategorySelect");
+      const itemCategoryCustom = document.getElementById("itemCategoryCustom");
+      const itemDescription = document.getElementById("itemDescription");
+      const itemPrep = document.getElementById("itemPrep");
+      const itemTags = document.getElementById("itemTags");
+      const itemImageName = document.getElementById("itemImageName");
+      const itemPopular = document.getElementById("itemPopular");
+      const saveItemBtn = document.getElementById("saveItemBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+      // state
+      let isSignedIn = false;
+      let isAdmin = false;
+      let cachedItems = [];
+
+      // small helpers
+      function toast(msg, ms = 3000) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), ms);
+      }
+      function escapeHtml(s) {
+        if (!s) return "";
+        return String(s).replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[ch])
+        );
+      }
+
+      /* --- Modal helpers (promise-based) --- */
+      function _getModalEls() {
+        return {
+          root: document.getElementById("appModalRoot"),
+          overlay: document.getElementById("modalOverlay"),
+          dialog: document.getElementById("modalDialog"),
+          title: document.getElementById("modalTitle"),
+          message: document.getElementById("modalMessage"),
+          btnCancel: document.getElementById("modalCancel"),
+          btnPrimary: document.getElementById("modalPrimary"),
+        };
+      }
+
+      function showModalConfirm(message, title = "Confirm") {
+        const els = _getModalEls();
+        if (!els.root) {
+          return Promise.resolve(window.confirm(message));
+        }
+        const { root, title: tEl, message: mEl, btnCancel, btnPrimary } = els;
+        tEl.textContent = title;
+        mEl.textContent = message;
+
+        // style primary as danger for confirms
+        btnPrimary.className = "modal-primary-danger";
+        btnCancel.className = "modal-btn-ghost";
+
+        root.classList.add("active");
+        root.setAttribute("aria-hidden", "false");
+
+        return new Promise((resolve) => {
+          const prev = document.activeElement;
+
+          function cleanup(ret) {
+            root.classList.remove("active");
+            root.setAttribute("aria-hidden", "true");
+            btnPrimary.removeEventListener("click", onConfirm);
+            btnCancel.removeEventListener("click", onCancel);
+            document.removeEventListener("keydown", onKey);
+            try {
+              if (prev && prev.focus) prev.focus();
+            } catch (e) {}
+            resolve(ret);
+          }
+
+          function onConfirm(e) {
+            e?.preventDefault();
+            cleanup(true);
+          }
+          function onCancel(e) {
+            e?.preventDefault();
+            cleanup(false);
+          }
+          function onKey(e) {
+            if (e.key === "Escape") cleanup(false);
+            if (e.key === "Enter") {
+              // If Cancel focused, don't confirm
+              const f = document.activeElement;
+              if (f === btnCancel) return;
+              cleanup(true);
+            }
+          }
+
+          btnPrimary.addEventListener("click", onConfirm);
+          btnCancel.addEventListener("click", onCancel);
+          document.addEventListener("keydown", onKey);
+
+          setTimeout(() => {
+            try {
+              btnPrimary.focus();
+            } catch (e) {}
+          }, 10);
+        });
+      }
+
+      function showModalAlert(message, title = "Notice") {
+        const els = _getModalEls();
+        if (!els.root) {
+          window.alert(message);
+          return Promise.resolve();
+        }
+        const { root, title: tEl, message: mEl, btnCancel, btnPrimary } = els;
+        tEl.textContent = title;
+        mEl.textContent = message;
+
+        btnPrimary.className = "modal-primary";
+        btnCancel.className = "modal-btn-ghost";
+
+        root.classList.add("active");
+        root.setAttribute("aria-hidden", "false");
+
+        return new Promise((resolve) => {
+          const prev = document.activeElement;
+          function cleanup() {
+            root.classList.remove("active");
+            root.setAttribute("aria-hidden", "true");
+            btnPrimary.removeEventListener("click", onClose);
+            btnCancel.removeEventListener("click", onClose);
+            document.removeEventListener("keydown", onKey);
+            try {
+              if (prev && prev.focus) prev.focus();
+            } catch (e) {}
+            resolve();
+          }
+          function onClose(e) {
+            e?.preventDefault();
+            cleanup();
+          }
+          function onKey(e) {
+            if (e.key === "Escape" || e.key === "Enter") cleanup();
+          }
+
+          btnPrimary.addEventListener("click", onClose);
+          btnCancel.addEventListener("click", onClose);
+          document.addEventListener("keydown", onKey);
+
+          setTimeout(() => {
+            try {
+              btnPrimary.focus();
+            } catch (e) {}
+          }, 10);
+        });
+      }
+
+      // UI helpers
+      function showSignedOutUI() {
+        document.querySelectorAll(".wrap > *").forEach((el) => {
+          if (el.tagName && el.tagName.toLowerCase() === "header") {
+            el.style.display = "";
+            return;
+          }
+          if (el.querySelector && el.querySelector("#authPanel")) {
+            el.style.display = "";
+            return;
+          }
+          el.style.display = "none";
+        });
+
+        const form = document.getElementById("itemFormPanel");
+        if (form) form.style.display = "none";
+        document
+          .querySelectorAll(".admin-only")
+          .forEach((el) => el.classList.add("admin-only"));
+
+        if (addNewBtn) addNewBtn.style.display = "none";
+        if (signOutBtn) signOutBtn.style.display = "none";
+      }
+
+      function showSignedInUI() {
+        document
+          .querySelectorAll(".wrap > *")
+          .forEach((el) => (el.style.display = ""));
+        document
+          .querySelectorAll(".admin-only")
+          .forEach((el) => el.classList.remove("admin-only"));
+        if (addNewBtn) addNewBtn.style.display = "";
+        if (signOutBtn) signOutBtn.style.display = "";
+      }
+
+      // initial: avoid flash by hiding admin areas until auth completes
+      showSignedOutUI();
+
+      // Auth handlers
+      signInBtn.addEventListener("click", async () => {
+        const email = (emailInput.value || "").trim();
+        const pw = (passwordInput.value || "").trim();
+        if (!email || !pw) return toast("Enter email + password");
+        try {
+          await signInWithEmailAndPassword(auth, email, pw);
+          toast("Signed in");
+        } catch (err) {
+          console.error(err);
+          toast("Sign in failed: " + (err.message || err.code));
+        }
+      });
+
+      signOutBtn.addEventListener("click", async () => {
+        isSignedIn = false;
+        isAdmin = false;
+        userSection.textContent = "Not signed in";
+        showSignedOutUI();
+        clearForm();
+        try {
+          await signOut(auth);
+          toast("Signed out");
+        } catch (err) {
+          console.error("Sign-out failed", err);
+          toast("Sign-out failed — check console");
+        }
+      });
+
+      if (addNewBtn) {
+        addNewBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (!isSignedIn) {
+            toast("Sign in to add items");
+            return;
+          }
+          clearForm();
+          const panel = document.getElementById("itemFormPanel");
+          if (panel) panel.style.display = "";
+          document
+            .querySelectorAll(".admin-only")
+            .forEach((el) => el.classList.remove("admin-only"));
+          const nm = document.getElementById("itemName");
+          if (nm) nm.focus();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          isSignedIn = false;
+          isAdmin = false;
+          userSection.textContent = "Not signed in";
+          const ap = document.getElementById("authPanel");
+          if (ap) ap.style.display = "";
+          showSignedOutUI();
+          renderList();
+          return;
+        }
+
+        try {
+          const tokenResult = await user.getIdTokenResult(true);
+          isAdmin = !!(
+            tokenResult &&
+            tokenResult.claims &&
+            tokenResult.claims.admin
+          );
+        } catch (err) {
+          console.warn("token refresh failed", err);
+          isAdmin = false;
+        }
+
+        isSignedIn = true;
+        userSection.textContent = `${user.email}${isAdmin ? " (admin)" : ""}`;
+        const ap = document.getElementById("authPanel");
+        if (ap) ap.style.display = "none";
+        showSignedInUI();
+        renderList();
+      });
+
+      // Firestore: listen items
+      const itemsCol = collection(db, "items");
+      const itemsQ = query(itemsCol, orderBy("name"));
+      onSnapshot(
+        itemsQ,
+        (snap) => {
+          cachedItems = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderList();
+        },
+        (err) => {
+          console.error("items snapshot", err);
+          toast("Failed to load items");
+        }
+      );
+
+      // render list + controls
+      function renderList() {
+        const qText = (searchInput.value || "").trim().toLowerCase();
+        itemsList.innerHTML = "";
+        const items = cachedItems.filter((it) => {
+          if (!qText) return true;
+          return (
+            (it.name || "").toLowerCase().includes(qText) ||
+            (it.category || "").toLowerCase().includes(qText) ||
+            (it.tags || []).join(" ").toLowerCase().includes(qText)
+          );
+        });
+
+        if (!items.length) {
+          itemsList.innerHTML = '<div class="small muted">No items</div>';
+          return;
+        }
+
+        for (const it of items) {
+          const card = document.createElement("div");
+          card.className = "item-card";
+
+          let controlsHtml = "";
+          if (isSignedIn) {
+            controlsHtml = `
+              <div class="controls">
+                <button data-id="${it.id}" class="btn ghost editBtn">Edit</button>
+                <button data-id="${it.id}" class="btn deleteBtn" style="background:linear-gradient(90deg,#d23b3b,#b22b2b)">Delete</button>
+              </div>
+            `;
+          } else {
+            controlsHtml = `
+              <div class="controls">
+                <button class="btn small ghost" data-focus-signin>Sign in to edit</button>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="thumb"><img src="${escapeHtml(
+              it.image || "owl-logo.webp"
+            )}" alt="${escapeHtml(it.name || "")}"></div>
+            <div class="meta" style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-weight:800">${escapeHtml(
+                  it.name || "Untitled"
+                )}</div>
+                <div class="small muted">• ${escapeHtml(
+                  it.category || ""
+                )}</div>
+                ${it.popular ? '<div class="tag">Popular</div>' : ""}
+                ${
+                  it.hidden
+                    ? '<div class="tag" style="background:#fff5f5;color:#9b1b1b">Hidden</div>'
+                    : ""
+                }
+              </div>
+              <div class="muted">${escapeHtml(it.description || "")}</div>
+              <div style="margin-top:6px">
+                <span class="small muted">${
+                  it.prep ? escapeHtml(it.prep) : ""
+                }</span>
+                <span style="margin-left:10px;font-weight:800">₹${Math.round(
+                  it.price || 0
+                )}</span>
+              </div>
+            </div>
+            ${controlsHtml}
+          `;
+
+          const editBtn = card.querySelector(".editBtn");
+          const deleteBtn = card.querySelector(".deleteBtn");
+          const focusBtn = card.querySelector("[data-focus-signin]");
+
+          if (editBtn)
+            editBtn.addEventListener("click", () => populateEdit(it));
+          if (deleteBtn) {
+            deleteBtn.addEventListener("click", async (e) => {
+              e.preventDefault();
+              if (!isSignedIn) return toast("Sign in to delete items");
+
+              // use modal confirm
+              const ok = await showModalConfirm(
+                `Delete "${it.name}" permanently?\n\nThis action cannot be undone.`,
+                "Delete item"
+              );
+              if (!ok) {
+                toast("Delete cancelled");
+                return;
+              }
+              try {
+                await deleteDoc(doc(db, "items", it.id));
+                toast("Item deleted");
+              } catch (err) {
+                console.error(err);
+                toast("Delete failed");
+              }
+            });
+          }
+          if (focusBtn) {
+            focusBtn.addEventListener("click", () => {
+              const ap = document.getElementById("authPanel");
+              if (ap) ap.style.display = "";
+              const em = document.getElementById("email");
+              if (em) em.focus();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          }
+
+          itemsList.appendChild(card);
+        }
+      }
+
+      // search wiring
+      searchInput.addEventListener("input", () => renderList());
+
+      // form handlers
+      function clearForm() {
+        itemId.value = "";
+        itemName.value = "";
+        itemPrice.value = "";
+        itemCategorySelect.value = "";
+        itemCategoryCustom.value = "";
+        itemDescription.value = "";
+        itemPrep.value = "";
+        itemTags.value = "";
+        itemImageName.value = "";
+        itemPopular.checked = false;
+        cancelEditBtn.style.display = "none";
+      }
+
+      function populateEdit(it) {
+        if (!isSignedIn) {
+          toast("Sign in to edit items");
+          return;
+        }
+        itemId.value = it.id || "";
+        itemName.value = it.name || "";
+        itemPrice.value = it.price || 0;
+        itemCategorySelect.value = it.category || "";
+        itemCategoryCustom.value = "";
+        itemDescription.value = it.description || "";
+
+        const rawPrep = it.prep || "";
+        const simplifiedPrep = rawPrep.replace(/\s*minutes?$/i, "").trim();
+        itemPrep.value = simplifiedPrep;
+
+        itemTags.value = (it.tags || []).join(", ");
+        const img = it.image || "";
+        const prefix = "assets/images/";
+        const suffix = ".webp";
+        if (img.startsWith(prefix) && img.endsWith(suffix)) {
+          itemImageName.value = img.slice(
+            prefix.length,
+            img.length - suffix.length
+          );
+        } else {
+          itemImageName.value = img;
+        }
+        itemPopular.checked = !!it.popular;
+        cancelEditBtn.style.display = "";
+        document
+          .querySelectorAll(".admin-only")
+          .forEach((el) => el.classList.remove("admin-only"));
+        const panel = document.getElementById("itemFormPanel");
+        if (panel) panel.style.display = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      cancelEditBtn.addEventListener("click", () => {
+        clearForm();
+        if (!isSignedIn) {
+          const panel = document.getElementById("itemFormPanel");
+          if (panel) panel.style.display = "none";
+        }
+      });
+
+      saveItemBtn.addEventListener("click", async () => {
+        if (!isSignedIn) return toast("Sign in to save items");
+        const idVal = (itemId.value || "").trim();
+        const name = (itemName.value || "").trim();
+        const price = Number(itemPrice.value || 0);
+        const catCustom = (itemCategoryCustom.value || "").trim();
+        const catSelect = (itemCategorySelect.value || "").trim();
+        const category = catCustom || catSelect;
+        const description = (itemDescription.value || "").trim();
+
+        let prepInput = (itemPrep.value || "").trim();
+        if (prepInput) {
+          prepInput = prepInput.replace(/\s*-\s*/g, "-");
+          if (!/minutes?$/i.test(prepInput)) {
+            if (/^\d+(-\d+)?$/.test(prepInput)) {
+              prepInput = prepInput + " minutes";
+            }
+          }
+        }
+
+        const tags = (itemTags.value || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const imageInput = (itemImageName.value || "").trim();
+        const popular = !!itemPopular.checked;
+
+        if (!name) return toast("Name required");
+        if (!category) return toast("Category required");
+        if (!imageInput) return toast("Image name or URL required");
+
+        const looksLikeFullPath =
+          imageInput.includes("/") ||
+          imageInput.includes(".") ||
+          imageInput.startsWith("http");
+        const image = looksLikeFullPath
+          ? imageInput
+          : `assets/images/${imageInput}.webp`;
+        const payload = {
+          name,
+          price,
+          category,
+          description,
+          prep: prepInput || "",
+          tags,
+          image,
+          popular,
+          hidden: false,
+        };
+
+        try {
+          if (idVal) {
+            await setDoc(doc(db, "items", idVal), payload, { merge: true });
+            toast("Item saved (custom id)");
+          } else {
+            await addDoc(collection(db, "items"), payload);
+            toast("Item added");
+          }
+          clearForm();
+        } catch (err) {
+          console.error(err);
+          toast("Save failed");
+        }
+      });
+
+      // Password visibility toggle (accessible)
+      // (You can add a small toggle if needed later)
+
+      // initial
+      clearForm();
+      renderList();
+      window.adminHelpers = { clearForm };
+    </script>
+  </body>
+</html>
